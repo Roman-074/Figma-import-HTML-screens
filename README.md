@@ -69,3 +69,7 @@ In Figma Desktop, import `figma-plugin/manifest.json` through **Plugins → Deve
 - Figma Desktop for running Development Plugins
 
 Complex canvas content, video, CSS filters, transforms, pseudo-elements, and some clipping effects may be simplified during editable-layer conversion.
+
+## License
+
+Released under the [MIT License](LICENSE).
