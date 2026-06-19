@@ -149,16 +149,26 @@ function validateScreens(value) {
 async function loadPlaywright() {
   try {
     return await import("playwright");
-  } catch (_) {
-    const bundledPath = path.join(
-      homedir(),
-      ".cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs"
-    );
-    try {
-      return await import(pathToFileURL(bundledPath).href);
-    } catch (error) {
-      throw new Error(`Не найден Playwright. Установите его командой npm i -D playwright. ${error.message}`);
+  } catch (localError) {
+    const runtimeCandidates = [
+      process.env.PLAYWRIGHT_MODULE_PATH,
+      path.join(
+        homedir(),
+        ".cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs"
+      )
+    ].filter(Boolean);
+
+    for (const candidate of runtimeCandidates) {
+      try {
+        return await import(pathToFileURL(path.resolve(candidate)).href);
+      } catch (_) {
+        // Try the next agent runtime before asking for a local installation.
+      }
     }
+
+    throw new Error(
+      `Не найден Playwright. Установите его командой npm i -D playwright или укажите PLAYWRIGHT_MODULE_PATH. ${localError.message}`
+    );
   }
 }
 

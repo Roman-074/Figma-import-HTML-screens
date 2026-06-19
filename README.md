@@ -1,23 +1,28 @@
 # HTML Screens to Figma
 
-A reusable Codex skill that scaffolds a local Figma Development Plugin for importing HTML screens as editable Figma layers.
+A reusable Agent Skill that scaffolds a local Figma Development Plugin for importing HTML screens as editable Figma layers.
+
+The skill follows the open [Agent Skills specification](https://agentskills.io/specification) and is not tied to a particular LLM provider. It can run in any compatible agent client that can read local files and execute Node.js commands.
 
 The generated plugin works without cloud services, request quotas, or an internet connection at import time. It supports editable rectangles, fills, per-side borders, shadows, text, and inline SVG.
 
-## Install the Codex skill
+## Install the Agent Skill
 
-Clone this repository and copy the skill into the user skills directory:
+Clone this repository and copy the skill into the skills directory used by your agent client:
 
 ```bash
-mkdir -p ~/.agents/skills
-cp -R skills/figma-import-html-screens ~/.agents/skills/
+export AGENT_SKILLS_DIR=/path/to/your/agent/skills
+mkdir -p "$AGENT_SKILLS_DIR"
+cp -R skills/figma-import-html-screens "$AGENT_SKILLS_DIR"/
 ```
 
-Restart Codex if the skill does not appear immediately. Invoke it with:
+Restart or reload the agent client if the skill does not appear immediately. Invoke it through the client's skill picker or ask for it explicitly:
 
 ```text
-$figma-import-html-screens
+Use the figma-import-html-screens skill to import my HTML screens into Figma.
 ```
+
+Clients that support `$` skill mentions can also use `$figma-import-html-screens`.
 
 ## What the skill creates
 
@@ -60,7 +65,7 @@ In Figma Desktop, import `figma-plugin/manifest.json` through **Plugins → Deve
 
 - Node.js 18 or newer
 - Google Chrome, Chromium, or Playwright Chromium
-- Playwright available locally or through the Codex bundled runtime
+- Playwright available locally or through `PLAYWRIGHT_MODULE_PATH`
 - Figma Desktop for running Development Plugins
 
 Complex canvas content, video, CSS filters, transforms, pseudo-elements, and some clipping effects may be simplified during editable-layer conversion.

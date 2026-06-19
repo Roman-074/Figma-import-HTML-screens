@@ -58,7 +58,7 @@ node figma-plugin/generate-import-data.mjs
 node figma-plugin/smoke-test.js
 ```
 
-The first command starts a temporary local server, renders configured pages in headless Chrome, writes `to-import/figma-import-data.json`, embeds the package into `figma-plugin/ui.html`, and updates the manifest name. Use the bundled Codex Playwright runtime when available; otherwise install `playwright` only after receiving approval for network access.
+The first command starts a temporary local server, renders configured pages in headless Chrome, writes `to-import/figma-import-data.json`, embeds the package into `figma-plugin/ui.html`, and updates the manifest name. Prefer a project-local Playwright installation. If the agent environment provides Playwright elsewhere, set `PLAYWRIGHT_MODULE_PATH` to its module entrypoint. Otherwise install `playwright` only after receiving approval for network access.
 
 After any HTML or `screens.json` change, regenerate and rerun the smoke test. Check that every configured screen reports a positive layer count and that `git diff --check` passes.
 
