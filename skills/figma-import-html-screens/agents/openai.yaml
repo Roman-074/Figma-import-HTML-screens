@@ -1,0 +1,4 @@
+interface:
+  display_name: "HTML Screens to Figma"
+  short_description: "Build reusable editable HTML-to-Figma importers"
+  default_prompt: "Use $figma-import-html-screens to create a reusable Figma importer for my HTML screens."

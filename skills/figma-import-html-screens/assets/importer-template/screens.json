@@ -1,0 +1,25 @@
+{
+  "project": {
+    "name": "Example Dashboard",
+    "pluginName": "Example Dashboard HTML Importer",
+    "pageName": "Example Dashboard",
+    "locale": "en-US"
+  },
+  "sourceDir": "to-import",
+  "viewport": {
+    "width": 1200,
+    "height": 800
+  },
+  "layout": {
+    "columns": 2,
+    "gapX": 120,
+    "gapY": 120
+  },
+  "screens": [
+    {
+      "id": "dashboard",
+      "name": "01 · Dashboard",
+      "file": "dashboard.html"
+    }
+  ]
+}

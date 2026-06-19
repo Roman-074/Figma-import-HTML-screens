@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <style>
+    :root{color-scheme:light dark;--bg:var(--figma-color-bg,#fff);--surface:var(--figma-color-bg-secondary,#f5f5f5);--text:var(--figma-color-text,#1f1f1f);--muted:var(--figma-color-text-secondary,#666);--line:var(--figma-color-border,#d6d6d6);--blue:#0b5fc7;--blue-soft:#e7f0ff;--green:#0d9488;--red:#b42318}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:13px/1.4 Inter,Arial,sans-serif}.app{padding:18px}.head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.head h1{margin:0;font-size:19px;letter-spacing:0}.head p{margin:5px 0 0;color:var(--muted)}.badge{padding:5px 8px;border-radius:6px;background:var(--blue-soft);color:var(--blue);font-weight:700;white-space:nowrap}.list{margin-top:14px;border:1px solid var(--line);border-radius:7px;overflow:hidden}.list-head{height:38px;padding:0 11px;background:var(--surface);display:flex;align-items:center;justify-content:space-between;font-weight:700}.screen{min-height:39px;padding:7px 11px;border-top:1px solid var(--line);display:flex;align-items:center;gap:9px}.screen input{width:15px;height:15px;margin:0;accent-color:var(--blue)}.screen span{flex:1}.screen code{color:var(--muted);font:11px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace}.actions{margin-top:14px;display:flex;gap:8px}.button{height:38px;padding:0 13px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text);font-weight:750;cursor:pointer}.button.primary{flex:1;border-color:var(--blue);background:var(--blue);color:#fff}.button:disabled{cursor:default;opacity:.55}.progress{margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:7px;background:var(--surface)}.progress-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.progress strong{font-size:13px}.progress span{color:var(--muted)}.track{height:6px;margin-top:9px;border-radius:99px;background:var(--line);overflow:hidden}.bar{width:0;height:100%;border-radius:inherit;background:var(--green);transition:width .2s}.log{height:76px;margin-top:9px;padding:8px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--muted);font:11px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;overflow:auto;white-space:pre-wrap}.note{margin-top:12px;color:var(--muted);font-size:11px}.error{color:var(--red)!important}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="head">
+      <div><h1 id="plugin-title">HTML Screens Importer</h1><p id="plugin-subtitle">Редактируемые слои Figma</p></div>
+      <span class="badge">LOCAL</span>
+    </div>
+
+    <div class="list">
+      <div class="list-head"><span>Экраны проекта</span><span id="selection-count">0 из 0</span></div>
+      <div id="screen-list"></div>
+    </div>
+
+    <div class="actions">
+      <button class="button" id="toggle-all">Снять все</button>
+      <button class="button primary" id="import">Импортировать выбранные</button>
+    </div>
+
+    <div class="progress">
+      <div class="progress-top"><strong id="status">Готово к импорту</strong><span id="percent">0%</span></div>
+      <div class="track"><div class="bar" id="bar"></div></div>
+      <div class="log" id="log">Локальный пакет готов. Сервер для импорта не требуется.</div>
+    </div>
+
+    <p class="note">Каждый запуск создаёт новую страницу в текущем Figma-файле. Существующие страницы не изменяются.</p>
+  </main>
+
+  <!-- HTML_FIGMA_IMPORT_DATA_START -->
+  <script id="html-figma-import-data" type="application/json">{"version":2,"project":{"name":"Example Dashboard","pluginName":"Example Dashboard HTML Importer","pageName":"Example Dashboard","locale":"en-US","layout":{"columns":2,"gapX":120,"gapY":120}},"viewport":{"width":1200,"height":800},"screens":[{"id":"dashboard","name":"01 · Dashboard","width":1200,"height":800,"backgroundColor":"rgb(238, 243, 248)","nodes":[{"kind":"rect","name":"body","x":0,"y":0,"width":1200,"height":800,"opacity":1,"backgroundColor":"rgb(238, 243, 248)","backgroundImage":"none","borderColor":"rgb(16, 32, 51)","borderWidth":0,"borders":{"top":{"width":0,"color":"rgb(16, 32, 51)"},"right":{"width":0,"color":"rgb(16, 32, 51)"},"bottom":{"width":0,"color":"rgb(16, 32, 51)"},"left":{"width":0,"color":"rgb(16, 32, 51)"}},"radii":{"topLeft":0,"topRight":0,"bottomRight":0,"bottomLeft":0},"shadow":null},{"kind":"rect","name":"header","x":48,"y":48,"width":1104,"height":107,"opacity":1,"backgroundColor":"rgba(0, 0, 0, 0)","backgroundImage":"none","borderColor":"rgb(16, 32, 51)","borderWidth":1,"borders":{"top":{"width":0,"color":"rgb(16, 32, 51)"},"right":{"width":0,"color":"rgb(16, 32, 51)"},"bottom":{"width":1,"color":"rgb(217, 225, 235)"},"left":{"width":0,"color":"rgb(16, 32, 51)"}},"radii":{"topLeft":0,"topRight":0,"bottomRight":0,"bottomLeft":0},"shadow":null},{"kind":"text","name":"Text · Example Dashboard","text":"Example Dashboard","x":48,"y":50,"width":384.58,"height":44,"color":"rgb(16, 32, 51)","opacity":1,"fontSize":40,"fontWeight":700,"lineHeight":48,"letterSpacing":0,"textAlign":"start","direction":"ltr","singleLine":true},{"kind":"text","name":"Text · A reusable HTML screen prepa","text":"A reusable HTML screen prepared for editable Figma import.","x":48,"y":104,"width":456.7,"height":19,"color":"rgb(96, 112, 131)","opacity":1,"fontSize":17,"fontWeight":400,"lineHeight":24,"letterSpacing":0,"textAlign":"start","direction":"ltr","singleLine":true},{"kind":"rect","name":"badge","x":1075.97,"y":68,"width":76.03,"height":38,"opacity":1,"backgroundColor":"rgb(231, 247, 245)","backgroundImage":"none","borderColor":"rgb(13, 148, 136)","borderWidth":0,"borders":{"top":{"width":0,"color":"rgb(13, 148, 136)"},"right":{"width":0,"color":"rgb(13, 148, 136)"},"bottom":{"width":0,"color":"rgb(13, 148, 136)"},"left":{"width":0,"color":"rgb(13, 148, 136)"}},"radii":{"topLeft":8,"topRight":8,"bottomRight":8,"bottomLeft":8},"shadow":null},{"kind":"text","name":"Text · Ready","text":"Ready","x":1089.97,"y":78,"width":48.03,"height":17,"color":"rgb(13, 148, 136)","opacity":1,"fontSize":16,"fontWeight":700,"lineHeight":19.2,"letterSpacing":0,"textAlign":"start","direction":"ltr","singleLine":true},{"kind":"rect","name":"article","x":48,"y":187,"width":352,"height":220,"opacity":1,"backgroundColor":"rgb(255, 255, 255)","backgroundImage":"none","borderColor":"rgb(217, 225, 235)","borderWidth":1,"borders":{"top":{"width":1,"color":"rgb(217, 225, 235)"},"right":{"width":1,"color":"rgb(217, 225, 235)"},"bottom":{"width":1,"color":"rgb(217, 225, 235)"},"left":{"width":1,"color":"rgb(217, 225, 235)"}},"radii":{"topLeft":8,"topRight":8,"bottomRight":8,"bottomLeft":8},"shadow":{"color":"rgba(16, 32, 51, 0.07)","x":0,"y":14,"blur":30}},{"kind":"text","name":"Text · Customers","text":"Customers","x":73,"y":212,"width":83.58,"height":17,"color":"rgb(96, 112, 131)","opacity":1,"fontSize":16,"fontWeight":700,"lineHeight":19.2,"letterSpacing":0,"textAlign":"start","direction":"ltr","singleLine":true},{"kind":"text","name":"Text · 1,248","text":"1,248","x":73,"y":256,"width":145.16,"height":65,"color":"rgb(16, 32, 51)","opacity":1,"fontSize":58,"fontWeight":700,"lineHeight":66,"letterSpacing":0,"textAlign":"start","direction":"ltr","singleLine":true},{"kind":"text","name":"Text · Active accounts in the curre","text":"Active accounts in the current workspace.","x":73,"y":342,"width":276.8,"height":17,"color":"rgb(96, 112, 131)","opacity":1,"fontSize":15,"fontWeight":400,"lineHeight":22,"letterSpacing":0,"textAlign":"start","direction":"ltr","singleLine":true},{"kind":"rect","name":"article","x":424,"y":187,"width":352,"height":220,"opacity":1,"backgroundColor":"rgb(255, 255, 255)","backgroundImage":"none","borderColor":"rgb(217, 225, 235)","borderWidth":1,"borders":{"top":{"width":1,"color":"rgb(217, 225, 235)"},"right":{"width":1,"color":"rgb(217, 225, 235)"},"bottom":{"width":1,"color":"rgb(217, 225, 235)"},"left":{"width":1,"color":"rgb(217, 225, 235)"}},"radii":{"topLeft":8,"topRight":8,"bottomRight":8,"bottomLeft":8},"shadow":{"color":"rgba(16, 32, 51, 0.07)","x":0,"y":14,"blur":30}},{"kind":"text","name":"Text · Orders","text":"Orders","x":449,"y":212,"width":52.47,"height":17,"color":"rgb(96, 112, 131)","opacity":1,"fontSize":16,"fontWeight":700,"lineHeight":19.2,"letterSpacing":0,"textAlign":"start","direction":"ltr","singleLine":true},{"kind":"text","name":"Text · 386","text":"386","x":449,"y":256,"width":96.78,"height":65,"color":"rgb(16, 32, 51)","opacity":1,"fontSize":58,"fontWeight":700,"lineHeight":66,"letterSpacing":0,"textAlign":"start","direction":"ltr","singleLine":true},{"kind":"text","name":"Text · Completed orders during the ","text":"Completed orders during the last 30 days.","x":449,"y":342,"width":278.5,"height":17,"color":"rgb(96, 112, 131)","opacity":1,"fontSize":15,"fontWeight":400,"lineHeight":22,"letterSpacing":0,"textAlign":"start","direction":"ltr","singleLine":true},{"kind":"rect","name":"article","x":800,"y":187,"width":352,"height":220,"opacity":1,"backgroundColor":"rgb(255, 255, 255)","backgroundImage":"none","borderColor":"rgb(217, 225, 235)","borderWidth":1,"borders":{"top":{"width":1,"color":"rgb(217, 225, 235)"},"right":{"width":1,"color":"rgb(217, 225, 235)"},"bottom":{"width":1,"color":"rgb(217, 225, 235)"},"left":{"width":1,"color":"rgb(217, 225, 235)"}},"radii":{"topLeft":8,"topRight":8,"bottomRight":8,"bottomLeft":8},"shadow":{"color":"rgba(16, 32, 51, 0.07)","x":0,"y":14,"blur":30}},{"kind":"text","name":"Text · Conversion","text":"Conversion","x":825,"y":212,"width":88.02,"height":17,"color":"rgb(96, 112, 131)","opacity":1,"fontSize":16,"fontWeight":700,"lineHeight":19.2,"letterSpacing":0,"textAlign":"start","direction":"ltr","singleLine":true},{"kind":"text","name":"Text · 72%","text":"72%","x":825,"y":256,"width":116.09,"height":65,"color":"rgb(16, 32, 51)","opacity":1,"fontSize":58,"fontWeight":700,"lineHeight":66,"letterSpacing":0,"textAlign":"start","direction":"ltr","singleLine":true},{"kind":"text","name":"Text · Visitors who completed the p","text":"Visitors who completed the primary action.","x":825,"y":342,"width":281.52,"height":17,"color":"rgb(96, 112, 131)","opacity":1,"fontSize":15,"fontWeight":400,"lineHeight":22,"letterSpacing":0,"textAlign":"start","direction":"ltr","singleLine":true},{"kind":"rect","name":"panel","x":48,"y":431,"width":1104,"height":114,"opacity":1,"backgroundColor":"rgb(255, 255, 255)","backgroundImage":"none","borderColor":"rgb(217, 225, 235)","borderWidth":1,"borders":{"top":{"width":1,"color":"rgb(217, 225, 235)"},"right":{"width":1,"color":"rgb(217, 225, 235)"},"bottom":{"width":1,"color":"rgb(217, 225, 235)"},"left":{"width":1,"color":"rgb(217, 225, 235)"}},"radii":{"topLeft":8,"topRight":8,"bottomRight":8,"bottomLeft":8},"shadow":null},{"kind":"text","name":"Text · Monthly target","text":"Monthly target","x":75,"y":458,"width":165.33,"height":27,"color":"rgb(16, 32, 51)","opacity":1,"fontSize":24,"fontWeight":700,"lineHeight":28.799999999999997,"letterSpacing":0,"textAlign":"start","direction":"ltr","singleLine":true},{"kind":"rect","name":"bar","x":75,"y":504,"width":1050,"height":14,"opacity":1,"backgroundColor":"rgb(231, 237, 245)","backgroundImage":"none","borderColor":"rgb(16, 32, 51)","borderWidth":0,"borders":{"top":{"width":0,"color":"rgb(16, 32, 51)"},"right":{"width":0,"color":"rgb(16, 32, 51)"},"bottom":{"width":0,"color":"rgb(16, 32, 51)"},"left":{"width":0,"color":"rgb(16, 32, 51)"}},"radii":{"topLeft":7,"topRight":7,"bottomRight":7,"bottomLeft":7},"shadow":null},{"kind":"rect","name":"div","x":75,"y":504,"width":756,"height":14,"opacity":1,"backgroundColor":"rgb(11, 95, 199)","backgroundImage":"none","borderColor":"rgb(16, 32, 51)","borderWidth":0,"borders":{"top":{"width":0,"color":"rgb(16, 32, 51)"},"right":{"width":0,"color":"rgb(16, 32, 51)"},"bottom":{"width":0,"color":"rgb(16, 32, 51)"},"left":{"width":0,"color":"rgb(16, 32, 51)"}},"radii":{"topLeft":0,"topRight":0,"bottomRight":0,"bottomLeft":0},"shadow":null}],"file":"dashboard.html"}]}</script>
+  <!-- HTML_FIGMA_IMPORT_DATA_END -->
+
+  <script>
+    const importPackage = readImportPackage();
+    const project = importPackage.project || {};
+    const screens = (importPackage.screens || []).map((screen) => ({
+      id: screen.id,
+      name: screen.name,
+      file: screen.file || screen.id
+    }));
+
+    const screenList = document.getElementById("screen-list");
+    const selectionCount = document.getElementById("selection-count");
+    const importButton = document.getElementById("import");
+    const toggleButton = document.getElementById("toggle-all");
+    const status = document.getElementById("status");
+    const percent = document.getElementById("percent");
+    const bar = document.getElementById("bar");
+    const log = document.getElementById("log");
+    const waiters = new Map();
+    let running = false;
+
+    document.getElementById("plugin-title").textContent = project.pluginName || project.name || "HTML Screens Importer";
+    document.getElementById("plugin-subtitle").textContent = `${screens.length} экранов → редактируемые слои Figma`;
+
+    screenList.innerHTML = screens.map((screen) => `
+      <label class="screen">
+        <input type="checkbox" data-id="${escapeHtml(screen.id)}" checked>
+        <span>${escapeHtml(screen.name)}</span>
+        <code>${escapeHtml(screen.file)}</code>
+      </label>
+    `).join("");
+
+    screenList.addEventListener("change", updateSelection);
+    toggleButton.addEventListener("click", toggleAll);
+    importButton.addEventListener("click", runImport);
+
+    window.addEventListener("message", (event) => {
+      const data = event.data && event.data.pluginMessage ? event.data.pluginMessage : event.data;
+      if (!data) return;
+
+      if (data.type === "import-started") {
+        resolveWaiter("plugin:start", data);
+      }
+
+      if (data.type === "screen-imported") {
+        resolveWaiter(`plugin:${data.screenId}`, data);
+      }
+
+      if (data.type === "import-finished") {
+        resolveWaiter("plugin:finish", data);
+      }
+
+      if (data.type === "import-error") {
+        rejectAll(new Error(data.message));
+      }
+    });
+
+    function updateSelection() {
+      const selected = getSelected();
+      selectionCount.textContent = `${selected.length} из ${screens.length}`;
+      toggleButton.textContent = selected.length === screens.length ? "Снять все" : "Выбрать все";
+      importButton.disabled = selected.length === 0 || running;
+    }
+
+    function toggleAll() {
+      const checkboxes = [...screenList.querySelectorAll("input")];
+      const shouldCheck = checkboxes.some((checkbox) => !checkbox.checked);
+      checkboxes.forEach((checkbox) => { checkbox.checked = shouldCheck; });
+      updateSelection();
+    }
+
+    function getSelected() {
+      const selectedIds = new Set([...screenList.querySelectorAll("input:checked")].map((input) => input.dataset.id));
+      return screens.filter((screen) => selectedIds.has(screen.id));
+    }
+
+    async function runImport() {
+      const selected = getSelected();
+      if (!selected.length || running) return;
+
+      running = true;
+      importButton.disabled = true;
+      toggleButton.disabled = true;
+      log.textContent = "";
+      log.classList.remove("error");
+      setProgress(0.02, "Чтение локального пакета");
+
+      try {
+        const descriptors = loadEmbeddedData(selected);
+        appendLog(`Пакет готов: ${descriptors.length} экранов`);
+        const descriptorsById = new Map(descriptors.map((descriptor) => [descriptor.id, descriptor]));
+
+        setProgress(0.04, "Подготовка новой страницы");
+        const startPromise = waitFor("plugin:start", 15000);
+        parent.postMessage({
+          pluginMessage: {
+            type: "start-import",
+            total: selected.length,
+            project
+          }
+        }, "*");
+        const start = await startPromise;
+        appendLog(`Создана страница: ${start.pageName}`);
+
+        for (let index = 0; index < selected.length; index += 1) {
+          const screen = selected[index];
+          setProgress(index / selected.length, `Импорт: ${screen.name}`);
+          const descriptor = descriptorsById.get(screen.id);
+          if (!descriptor) throw new Error(`В HTML-пакете отсутствует ${screen.file}`);
+          appendLog(`${screen.name}: найдено слоёв ${descriptor.nodes.length}`);
+
+          const resultPromise = waitFor(`plugin:${screen.id}`, 90000);
+          parent.postMessage({
+            pluginMessage: {
+              type: "import-screen",
+              screen: descriptor,
+              index
+            }
+          }, "*");
+
+          const result = await resultPromise;
+          appendLog(`${screen.name}: импортировано ${result.nodeCount}, пропущено ${result.skipped}`);
+          setProgress((index + 1) / selected.length, `Готово: ${screen.name}`);
+        }
+
+        const finishPromise = waitFor("plugin:finish", 15000);
+        parent.postMessage({ pluginMessage: { type: "finish-import" } }, "*");
+        const summary = await finishPromise;
+        setProgress(1, `Импортировано экранов: ${summary.imported}`);
+        appendLog(`Завершено. Страница: ${summary.pageName}`);
+        if (summary.skippedNodes) appendLog(`Пропущено неподдерживаемых слоёв: ${summary.skippedNodes}`);
+      } catch (error) {
+        status.textContent = "Импорт остановлен";
+        status.classList.add("error");
+        appendLog(error.message || String(error), true);
+      } finally {
+        running = false;
+        toggleButton.disabled = false;
+        updateSelection();
+      }
+    }
+
+    function loadEmbeddedData(selected) {
+      const available = new Map((importPackage.screens || []).map((screen) => [screen.id, screen]));
+      const missing = selected.filter((screen) => !available.has(screen.id));
+      if (missing.length) {
+        throw new Error(`В локальном пакете отсутствуют: ${missing.map((screen) => screen.file).join(", ")}`);
+      }
+      return selected.map((screen) => available.get(screen.id));
+    }
+
+    function readImportPackage() {
+      const element = document.getElementById("html-figma-import-data");
+      if (!element) throw new Error("Локальный пакет импорта не найден.");
+      try {
+        const data = JSON.parse(element.textContent);
+        if (!Array.isArray(data.screens) || data.screens.length === 0) throw new Error("empty package");
+        return data;
+      } catch (_) {
+        throw new Error("Локальный пакет импорта повреждён или пуст.");
+      }
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function waitFor(key, timeoutMs) {
+      return new Promise((resolve, reject) => {
+        const timer = setTimeout(() => {
+          waiters.delete(key);
+          reject(new Error(`Превышено время ожидания: ${key}`));
+        }, timeoutMs);
+        waiters.set(key, {
+          resolve: (value) => { clearTimeout(timer); resolve(value); },
+          reject: (error) => { clearTimeout(timer); reject(error); }
+        });
+      });
+    }
+
+    function resolveWaiter(key, data) {
+      const waiter = waiters.get(key);
+      if (!waiter) return;
+      waiters.delete(key);
+      waiter.resolve(data);
+    }
+
+    function rejectAll(error) {
+      for (const waiter of waiters.values()) waiter.reject(error);
+      waiters.clear();
+    }
+
+    function setProgress(value, label) {
+      const safe = Math.max(0, Math.min(1, value));
+      const valueText = `${Math.round(safe * 100)}%`;
+      status.classList.remove("error");
+      status.textContent = label;
+      percent.textContent = valueText;
+      bar.style.width = valueText;
+    }
+
+    function appendLog(message, isError) {
+      const line = `${new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}  ${message}`;
+      log.textContent += `${log.textContent ? "\n" : ""}${line}`;
+      log.scrollTop = log.scrollHeight;
+      if (isError) log.classList.add("error");
+    }
+
+    updateSelection();
+  </script>
+</body>
+</html>
